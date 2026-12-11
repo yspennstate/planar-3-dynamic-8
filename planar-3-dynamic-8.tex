@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Planar graphs are 3-dynamically 8-colourable}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A proper vertex colouring is $3$-dynamic if every vertex of degree $d$ sees at least
+$\min\{3,d\}$ distinct colours on its neighbourhood. We prove that every finite simple
+planar graph has a $3$-dynamic colouring with at most eight colours. This is the case
+$r=3$ of a conjecture of Song, Fan, Chen, Sun and Lai, and improves the previous bound
+of nine due to Wei and Chen. Since a planar graph needing seven colours is known, the
+largest $3$-dynamic chromatic number of a planar graph is now either seven or eight.
+The proof takes a maximum cut and applies the Four Colour Theorem to two auxiliary planar
+graphs, one on each side of the cut.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple. For a vertex $v$ of a graph $G$ we write $N_G(v)$ for
+its neighbourhood and $d_G(v)=|N_G(v)|$ for its degree, and for a colouring $c$ and a
+vertex set $S$ we write $c(S)=\{c(u):u\in S\}$. Let $r$ be a positive integer. A proper
+vertex colouring $c$ of $G$ is \emph{$r$-dynamic} if
+\[
+  |c(N_G(v))|\ \ge\ \min\{r,d_G(v)\}\qquad\text{for every vertex } v,
+\]
+and the \emph{$r$-dynamic chromatic number} $\chi_r(G)$ is the least number of colours
+in such a colouring. For $r=1$ this is the ordinary chromatic number. These colourings
+are also called $r$-hued colourings.
+
+For planar graphs, Song, Fan, Chen, Sun and Lai \cite[Conjecture~3.1]{song2014}
+conjectured that $\chi_r(G)\le r+5$ for $3\le r\le 7$, together with bounds for the other
+values of $r$. For $r=1$ the bound is the Four Colour Theorem. For $r=2$ the right bound is
+known: Kim, Lee and Park \cite{klp2013} proved that every connected planar graph other than
+the $5$-cycle has a $2$-dynamic colouring with four colours, and Kim, Lee and Oum
+\cite{klo2016} extended this to graphs with no $K_5$ minor. For $3\le r\le 7$ the conjecture
+is open; Guti\'errez and Ugarte \cite{gu2026} restate it \cite[Conjecture~2]{gu2026} and
+determine $\chi_r$ exactly or bound it for several classes of planar graphs.
+
+For $r=3$ the conjectured bound is eight. Loeb, Mahoney, Reiniger and Wise \cite{loeb2018}
+proved that planar and toroidal graphs are $3$-dynamically $10$-colourable, with ten colours
+needed on the torus, and Wei and Chen \cite[Theorem~1]{wei2026} improved the planar bound to
+nine by showing that every planar graph is $3$-dynamically $9$-choosable. In the other
+direction, Loeb et al. \cite[Corollary~1.4]{loeb2018} show that the graph obtained from $K_4$
+by subdividing the three edges at one vertex is planar with $\chi_3=7$.
+Better bounds are known for special classes. Asayama, Kawasaki, Kim, Nakamoto and Ozeki
+\cite{akkno2018} proved that $\chi_3(G)\le5$ for every planar triangulation $G$, which is
+sharp; Gu, Kim, Ma and Shi \cite{gkms2021} showed that near-triangulations are
+$3$-dynamically $6$-choosable; and Kim and Park \cite{kp2018} showed that graphs of maximum
+average degree less than $3$ are $3$-dynamically $8$-choosable. For the weaker condition in
+which properness is dropped and every vertex $v$ only has to see $\min\{3,d(v)\}$ colours
+on its neighbourhood, Accurso, Chernyshov, Hand, Jahanbekam and Wenger \cite{acchjw2024}
+showed that six colours suffice on planar graphs.
+
+We prove the conjectured bound for $r=3$.
+
+\begin{theorem}\label{thm:main}
+Every planar graph $G$ satisfies $\chi_3(G)\le 8$.
+\end{theorem}
+
+Together with the example of Loeb et al., Theorem~\ref{thm:main} shows that the maximum of
+$\chi_3$ over planar graphs is $7$ or $8$. Whether eight colours suffice from lists, that
+is, whether planar graphs are $3$-dynamically $8$-choosable, remains open; the proof
+below uses the Four Colour Theorem and does not give a list version.
+
+The argument is short. A maximum cut gives every vertex at least half of its neighbours
+on the other side. On each side of the cut we form an auxiliary graph in which up to three
+chosen neighbours of each vertex on the opposite side are made pairwise adjacent, and we
+show that this graph is still planar (Lemma~\ref{lem:cliques}). Colouring the two
+auxiliary graphs with the Four Colour Theorem, from disjoint palettes of four colours
+each, gives the required colouring.
+
+\section{An auxiliary planar graph}
+
+\begin{lemma}\label{lem:cliques}
+Let $G$ be a planar graph and let $X\subseteq V(G)$. For each $y\in V(G)\setminus X$ let
+$S_y\subseteq N_G(y)\cap X$ be a set of at most three vertices. Let $H$ be the graph on
+the vertex set $X$ whose edges are the edges of the induced subgraph $G[X]$ together with
+all pairs of distinct vertices lying in a common set $S_y$. Then $H$ is planar.
+\end{lemma}
+
+\begin{proof}
+By F\'ary's theorem \cite{fary1948} we may fix a drawing of $G$ in the plane with straight
+line edges and no crossings. Delete every edge with both ends outside $X$, and for each
+$y\notin X$ delete the edges from $y$ to $X\setminus S_y$. The result is a plane graph
+$G'$ consisting of $G[X]$ together with, for each $y\notin X$, a star with centre $y$ and
+leaves $S_y$; these stars are pairwise vertex disjoint apart from their leaves.
+
+Since $G'$ is finite and drawn with straight segments, we can choose for each $y\notin X$
+a closed disk $D_y$ centred at $y$ such that the disks are pairwise disjoint, contain no
+vertex other than their centres, and meet the drawing only in an initial segment of each
+edge at $y$. The edges at $y$ cross the boundary of $D_y$ in $|S_y|\le 3$ distinct
+points. Erase the part of the drawing inside $D_y$, including $y$, and make each of
+these boundary points a new vertex. If there are two of them, join them by the chord of
+$D_y$ between them; if there are three, join them by the three sides of the triangle
+they span. These chords lie inside $D_y$ and meet only at their ends, and no other part
+of the drawing enters the interior of $D_y$, so the result is again a plane graph $G''$.
+
+In $G''$ each new vertex $p$ lies on exactly one remaining segment of a former edge
+$yx$, and this segment joins $p$ to a vertex $x\in S_y$. Contract all these segments.
+Contraction of an edge preserves planarity, so the contracted graph is planar. Each new
+vertex is identified with the vertex of $X$ at the end of its segment. The boundary
+points of a single disk $D_y$ come from distinct members of $S_y$, so a chord of $D_y$
+becomes an edge between two distinct vertices of $S_y$, and every pair of distinct
+vertices of $S_y$ arises this way. Deleting parallel edges, we obtain exactly the graph
+$H$. Hence $H$ is planar.
+\end{proof}
+
+The bound $|S_y|\le 3$ is used only in the step that draws the chords: four boundary
+points of a disk cannot be joined pairwise by curves inside the disk without a crossing.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $G$ be a planar graph. Among all partitions of $V(G)$ into two sets $A$ and $B$
+(one of which may be empty), choose one for which the number of edges between $A$ and $B$
+is as large as possible. For a vertex $v$ let $b(v)$ be the number of neighbours of $v$
+in the part not containing $v$. Moving $v$ to the other part changes the number of edges
+between the parts by $d_G(v)-2b(v)$; by maximality this is at most zero, so
+\begin{equation}\label{eq:cut}
+  d_G(v)\ \le\ 2b(v)\qquad\text{for every vertex } v.
+\end{equation}
+
+For each vertex $v$ choose a set $S_v$ of $\min\{3,b(v)\}$ neighbours of $v$ in the
+part not containing $v$. Apply Lemma~\ref{lem:cliques} with $X=A$ and the sets $S_y$,
+$y\in B$, to obtain a planar graph $H_A$ on $A$, and with $X=B$ and the sets $S_y$,
+$y\in A$, to obtain a planar graph $H_B$ on $B$. By the Four Colour
+Theorem \cite{ah1977,rsst1997}, $H_A$ has a proper colouring with colours
+$\{1,2,3,4\}$ and $H_B$ has a proper colouring with colours $\{5,6,7,8\}$. Let $c$ be the
+colouring of $G$ that agrees with these two colourings.
+
+The colouring $c$ is proper. An edge of $G$ inside $A$ is an edge of $H_A$, an edge inside
+$B$ is an edge of $H_B$, and an edge between $A$ and $B$ joins vertices coloured from
+disjoint palettes.
+
+It remains to check the dynamic condition. Fix a vertex $v$ and put
+$t=\min\{3,d_G(v)\}$; we must show $|c(N_G(v))|\ge t$. The set $S_v$ is a clique in the
+auxiliary graph of the other part, so its $\min\{3,b(v)\}$ vertices receive distinct
+colours. If $b(v)\ge t$, these already give $t$ colours. Suppose then that $b(v)<t$.
+Then $b(v)\le 2$, so $S_v$ supplies $b(v)$ distinct colours, all from the palette of the
+other part. Also $b(v)<t\le d_G(v)$, so $v$ has a neighbour $w$ in its own part, and
+$c(w)$ belongs to the palette of that part. Thus $|c(N_G(v))|\ge b(v)+1$. Finally,
+$b(v)\ge 1$, since $b(v)=0$ would give $d_G(v)=0$ by \eqref{eq:cut} and then $t=0$; if
+$b(v)=1$ then $t\le d_G(v)\le 2$ by \eqref{eq:cut}, and if $b(v)=2$ then $t\le 3$. In
+both cases $b(v)+1\ge t$. Hence $c$ is a $3$-dynamic colouring of $G$ with at most eight
+colours, which proves Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+Only local maximality of the cut is used: inequality \eqref{eq:cut} holds as soon as no
+single vertex can be moved to increase the number of edges between the parts. Such a
+partition is reached from any partition by moving vertices one at a time, each move
+increasing the cut, so after at most $|E(G)|$ moves. Since a planar graph can be
+four-coloured in quadratic time \cite{rsst1997}, the proof gives a polynomial-time
+algorithm that finds a $3$-dynamic colouring of a planar graph with at most eight colours.
+\end{remark}
+
+\begin{remark}
+We checked the construction by computer. For each of the $1015$ planar graphs on at most seven
+vertices with at least one vertex, and for each of its $3884$ maximum cuts counted up to exchanging
+the two parts, we took for $S_v$ the first $\min\{3,b(v)\}$ opposite neighbours of $v$ in a fixed
+vertex order, found a colouring of each auxiliary graph from four colours by exhaustive search, and
+verified that both auxiliary graphs are planar and that the resulting colouring of $G$ is proper and
+$3$-dynamic. The same holds in $1200$ runs on random maximal planar graphs with $8$ to $40$
+vertices, each with a locally maximal cut and a random choice of the sets $S_v$.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Is the largest value of $\chi_3$ on planar graphs equal to $7$ or to $8$? The
+proof spends four colours on each side of the cut whether or not a side needs them, and a
+planar graph with $\chi_3=8$ would have to defeat every partition, not only the one chosen
+here.
+\item Are planar graphs $3$-dynamically $8$-choosable? The proof colours the two auxiliary
+graphs from fixed disjoint palettes. With lists, each auxiliary graph would have to be
+coloured from lists of size four, and planar graphs are not $4$-choosable in general, so a
+list version needs a different way of separating the two sides. Kim and Park
+\cite{kp2018} prove $3$-dynamic $8$-choosability when the maximum average degree is less
+than $3$, whereas planar triangulations have average degree arbitrarily close to $6$.
+\item Is $\chi_r(G)\le r+5$ for planar $G$ and $4\le r\le 7$? Lemma~\ref{lem:cliques} fails
+for sets $S_y$ of size four, since four points on the boundary of a disk cannot be joined
+pairwise inside it without a crossing; a vertex of degree at least four would need its
+chosen neighbours to see each other in some other way.
+\item Is there a proof of Theorem~\ref{thm:main} that does not use the Four Colour Theorem?
+With the Five Colour Theorem in its place the same argument gives only ten colours.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{verify\_cut\_colouring.py} used for the check above, written in Python with NetworkX,
+is distributed with the source files of this paper. The source files and the compiled paper are at \url{https://github.com/yspennstate/planar-3-dynamic-8}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\begin{thebibliography}{9}
+
+\bibitem{acchjw2024}
+C.~Accurso, V.~Chernyshov, L.~Hand, S.~Jahanbekam and P.~Wenger, Weak dynamic coloring of
+planar graphs, Graphs Combin. 40 (2024), no.~2 (arXiv:1802.05953).
+
+\bibitem{ah1977}
+K.~Appel and W.~Haken, Every planar map is four colorable. Part~I: Discharging,
+Illinois J. Math. 21 (1977), 429--490.
+
+\bibitem{akkno2018}
+Y.~Asayama, Y.~Kawasaki, S.-J.~Kim, A.~Nakamoto and K.~Ozeki, $3$-dynamic coloring of
+planar triangulations, Discrete Math. 341 (2018), 2988--2994.
+
+\bibitem{fary1948}
+I.~F\'ary, On straight line representation of planar graphs, Acta Sci. Math. (Szeged)
+11 (1948), 229--233.
+
+\bibitem{gkms2021}
+R.~Gu, S.-J.~Kim, Y.~Ma and Y.~Shi, On list $3$-dynamic coloring of near-triangulations,
+Discrete Appl. Math. 288 (2021), 87--90.
+
+\bibitem{gu2026}
+J.~Guti\'errez and G.~Ugarte, On dynamic coloring in planar graphs, arXiv:2612.15099
+(2026).
+
+\bibitem{klo2016}
+Y.~Kim, S.~Lee and S.~Oum, Dynamic coloring of graphs having no $K_5$ minor, Discrete
+Appl. Math. 206 (2016), 81--89 (arXiv:1210.2142).
+
+\bibitem{klp2013}
+S.-J.~Kim, S.~J.~Lee and W.-J.~Park, Dynamic coloring and list dynamic coloring of planar graphs,
+Discrete Appl. Math. 161 (2013), 2207--2212.
+
+\bibitem{kp2018}
+S.-J.~Kim and B.~Park, List $3$-dynamic coloring of graphs with small maximum average degree,
+Discrete Math. 341 (2018), 1406--1418.
+
+\bibitem{loeb2018}
+S.~Loeb, T.~Mahoney, B.~Reiniger and J.~Wise, Dynamic coloring parameters for graphs with
+given genus, Discrete Appl. Math. 235 (2018), 129--141 (arXiv:1511.03983).
+
+\bibitem{rsst1997}
+N.~Robertson, D.~Sanders, P.~Seymour and R.~Thomas, The four-colour theorem, J. Combin.
+Theory Ser.~B 70 (1997), 2--44.
+
+\bibitem{song2014}
+H.~Song, S.~Fan, Y.~Chen, L.~Sun and H.-J.~Lai, On $r$-hued coloring of $K_4$-minor free
+graphs, Discrete Math. 315--316 (2014), 47--52.
+
+\bibitem{wei2026}
+W.~Wei and M.~Chen, List $3$-dynamic colorings of planar graphs, Discrete Appl. Math.
+381 (2026), 349--357.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem was taken from the project's list of open problems. The proof
+of Theorem~\ref{thm:main}, including Lemma~\ref{lem:cliques}, was produced by an OpenAI Codex session (GPT-6.2), which also
+checked it on small graphs. A second Codex session that had not seen the first audited the proof line by line. Claude (Anthropic) sessions
+refereed the proof independently, and Claude Opus 5.5 wrote the present text, including the remarks, the open
+problems and the script \texttt{verify\_cut\_colouring.py}. Two independent audits of the proof were made, one by each model family, and neither found an error. The computer check described in the last remark was run in
+Python; no proof assistant was used. The Four Colour Theorem of Appel and Haken and of Robertson, Sanders,
+Seymour and Thomas, and F\'ary's theorem, are the published results the proof rests on; the conjecture and the
+earlier bounds are due to the authors cited in the introduction.
+The human author
+directed and authorized the final release of this paper, stands behind every mathematical claim, citation and any
+remaining error, and assumes full and sole scholarly responsibility.
+
+\end{document}
