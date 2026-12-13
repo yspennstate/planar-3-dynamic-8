@@ -13,3 +13,5 @@ A proper vertex colouring is 3-dynamic if every vertex of degree d sees at least
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25086931
+
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25158016
