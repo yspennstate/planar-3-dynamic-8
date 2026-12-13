@@ -39,7 +39,8 @@ vertex colouring $c$ of $G$ is \emph{$r$-dynamic} if
 \]
 and the \emph{$r$-dynamic chromatic number} $\chi_r(G)$ is the least number of colours
 in such a colouring. For $r=1$ this is the ordinary chromatic number. These colourings
-are also called $r$-hued colourings.
+are also called $r$-hued colourings; for their general theory see Jahanbekam, Kim, O and
+West \cite{jkow2016}.
 
 For planar graphs, Song, Fan, Chen, Sun and Lai \cite[Conjecture~3.1]{song2014}
 conjectured that $\chi_r(G)\le r+5$ for $3\le r\le 7$, together with bounds for the other
@@ -240,6 +241,9 @@ Discrete Appl. Math. 288 (2021), 87--90.
 J.~Guti\'errez and G.~Ugarte, On dynamic coloring in planar graphs, arXiv:2612.15099
 (2026).
 
+\bibitem{jkow2016} S.~Jahanbekam, J.~Kim, S.~O and D.~B.~West, On $r$-dynamic coloring of graphs,
+Discrete Appl. Math. 206 (2016), 65--72.
+
 \bibitem{klo2016}
 Y.~Kim, S.~Lee and S.~Oum, Dynamic coloring of graphs having no $K_5$ minor, Discrete
 Appl. Math. 206 (2016), 81--89 (arXiv:1210.2142).
@@ -287,16 +291,20 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem was taken from the project's list of open problems. The proof
-of Theorem~\ref{thm:main}, including Lemma~\ref{lem:cliques}, was produced by an OpenAI Codex session (GPT-6.2), which also
-checked it on small graphs. A second Codex session that had not seen the first audited the proof line by line. Claude (Anthropic) sessions
-refereed the proof independently, and Claude Opus 5.5 wrote the present text, including the remarks, the open
-problems and the script \texttt{verify\_cut\_colouring.py}. Two independent audits of the proof were made, one by each model family, and neither found an error. The computer check described in the last remark was run in
-Python; no proof assistant was used. The Four Colour Theorem of Appel and Haken and of Robertson, Sanders,
-Seymour and Thomas, and F\'ary's theorem, are the published results the proof rests on; the conjecture and the
-earlier bounds are due to the authors cited in the introduction.
-The human author
-directed and authorized the final release of this paper, stands behind every mathematical claim, citation and any
-remaining error, and assumes full and sole scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, and directed the work of the agents. The conjecture is due to Song, Fan,
+Chen, Sun and Lai \cite{song2014}, and the earlier bounds to Loeb, Mahoney, Reiniger and Wise \cite{loeb2018} and Wei
+and Chen \cite{wei2026}. The proof rests on the Four Colour Theorem of Appel and Haken \cite{ah1977} and of Robertson,
+Sanders, Seymour and Thomas \cite{rsst1997}, and on F\'ary's theorem \cite{fary1948}. Results known before this work
+are those cited; Theorem~\ref{thm:main} is new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI Codex
+agent produced the proof of Theorem~\ref{thm:main}, including Lemma~\ref{lem:cliques}, and checked it on small graphs.
+A second Codex agent that had not seen the first audited the proof line by line. Claude agents refereed the proof
+independently, and a Claude Opus 5.5 agent wrote the present text, including the remarks, the open problems and the
+script \texttt{verify\_cut\_colouring.py}. The computer check described in the last remark was run in Python; no proof
+assistant was used. The author directed and authorized the release of this paper, stands behind every mathematical
+claim, citation and any remaining error, and assumes full scholarly responsibility.
 
 \end{document}
