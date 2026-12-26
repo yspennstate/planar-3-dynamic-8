@@ -6,7 +6,7 @@ A proper vertex colouring is 3-dynamic if every vertex of degree d sees at least
 
 ## Files
 
-- planar-3-dynamic-8.pdf: the paper
+- [planar-3-dynamic-8.pdf](planar-3-dynamic-8.pdf): the paper
 - planar-3-dynamic-8.tex: its source
 - verify_cut_colouring.py: the computer check described in the paper (Python 3, NetworkX). Run python verify_cut_colouring.py; it prints the counts given in the paper and exits 0 when every case passes.
 
